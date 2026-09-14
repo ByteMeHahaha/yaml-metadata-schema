@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/ethanKletschke/yaml-metadata-schema/52cf2b7/meta.schema.json",
+  "$id": "https://raw.githubusercontent.com/ethanKletschke/yaml-metadata-schema/main/meta.schema.json",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -37,7 +37,7 @@
           "items": {
             "type": "string"
           },
-          "min-items": 1
+          "minItems": 1
         },
         "package-manager": {
           "$comment": "What package manager (if any) was used?",
@@ -49,6 +49,8 @@
           "type": "string",
           "enum": [
             "Stable",
+            "Usable but unstable",
+            "Heavy WIP",
             "Unstable",
             "Experimental",
             "Canceled",
@@ -66,7 +68,7 @@
         "version": {
           "$comment": "The SemVer version of the app/project.",
           "type": "string",
-          "pattern": "^\\d+.\\d+.\\d+$"
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
         }
       },
       "required": [
@@ -120,8 +122,16 @@
             },
             "compiler-version": {
               "$comment": "The compiler version used in this project.",
-              "type": "string",
-              "minLength": 1
+              "type": [
+                "string",
+                "array"
+              ],
+              "minLength": 1,
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
             },
             "static-compiler": {
               "$comment": "Does the compiled unit require a runtime to run?",
@@ -138,7 +148,8 @@
                   "enum": [
                     "AOT",
                     "JIT",
-                    "Hybrid"
+                    "Hybrid",
+                    "Unknown"
                   ]
                 },
                 "output": {
@@ -175,14 +186,18 @@
             "interpreter-version": {
               "$comment": "The version of the interpreter in a Semantic Versioning format.",
               "type": "string",
-              "pattern": "^\\d+.\\d+.\\d+$"
+              "pattern": "^\\d+\\.\\d+\\.\\d+$"
             }
-          }
+          },
+          "required": [
+            "interpreter-name",
+            "interpeter-version"
+          ]
         },
         "no-build": {
-          "$comment": "Specifies that ",
+          "$comment": "Specifies that there is nothing to build for this project",
           "type": "boolean",
-          "default": "false"
+          "default": false
         }
       },
       "required": [
@@ -200,7 +215,9 @@
           ]
         },
         {
-          "required": ["no-build"]
+          "required": [
+            "no-build"
+          ]
         }
       ]
     },
@@ -262,10 +279,14 @@
       ],
       "anyOf": [
         {
-          "required": ["owner"]
+          "required": [
+            "owner"
+          ]
         },
         {
-          "required": ["author"]
+          "required": [
+            "author"
+          ]
         }
       ]
     },
