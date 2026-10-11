@@ -174,7 +174,7 @@
           ]
         },
         "interpreter": {
-          "$comment": "Information about this project's interpeter.",
+          "$comment": "Information about this project's interpreter.",
           "type": "object",
           "additionalProperties": false,
           "properties": {
@@ -191,7 +191,7 @@
           },
           "required": [
             "interpreter-name",
-            "interpeter-version"
+            "interpreter-version"
           ]
         },
         "no-build": {
