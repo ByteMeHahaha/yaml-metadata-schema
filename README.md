@@ -3,7 +3,7 @@
 A JSON Schema for my `project.yaml` files.
 
 - Author: Ethan Kletschke
-- Version: `2.1.0`
+- Version: `3.0.0`
 - Developed on: Ubuntu Linux (WSL2)
 - License: MIT
 
