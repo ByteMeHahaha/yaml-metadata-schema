@@ -1,9 +1,9 @@
 # Project Metadata YAML Schema
 
-A JSON Schema for my `project.yaml` files.
+A JSON Schema for validating my `project.yaml` files.
 
 - Author: Ethan Kletschke
-- Version: `3.0.0`
+- Version: `3.1.0`
 - Developed on: Ubuntu Linux (WSL2)
 - License: MIT
 
