@@ -1,0 +1,21 @@
+project-meta:
+  project-name: Project.Yaml Schema
+  date-started: 2026-02-05
+  last-updated: 2026-12-07
+  languages:
+    - JSON (Schema)
+  status: Experimental
+  license: MIT
+  version: 3.1.1
+
+build:
+  dev-environments:
+    - Linux (WSL)
+  no-build: true
+
+team:
+  author: Ethan Kletschke
+  contributors:
+    - name: Ethan Kletschke
+      role: Author and Owner
+      github-username: ByteMeHahaha

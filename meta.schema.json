@@ -46,6 +46,7 @@
   },
   "properties": {
     "project-meta": {
+      "$comment": "Data about the project itself, not its application.",
       "type": "object",
       "additionalProperties": false,
       "properties": {
@@ -140,7 +141,8 @@
           "$comment": "The environments where the app/project was tested.",
           "type": "array",
           "items": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "minItems": 1
         },
