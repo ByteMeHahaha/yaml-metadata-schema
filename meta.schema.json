@@ -88,6 +88,15 @@
           "type": "string",
           "minLength": 1
         },
+        "package-managers": {
+          "$comment": "A list of package managers used in the project",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
         "status": {
           "$comment": "The current usability status of the app.",
           "type": "string",
@@ -111,6 +120,37 @@
         "version": {
           "$comment": "The SemVer version of the app/project.",
           "$ref": "#/$defs/semver"
+        },
+        "deployments": {
+          "$comment": "Public deployments for the app/website.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "Web Deployment",
+                  "GitHub",
+                  "Other"
+                ]
+              },
+              "url": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "name",
+              "type"
+            ]
+          },
+          "minItems": 1
         }
       },
       "required": [

@@ -3,7 +3,7 @@
 A JSON Schema for validating my `project.yaml` files.
 
 - Author: Ethan Kletschke
-- Version: `3.1.0`
+- Version: `3.1.1`
 - Developed on: Ubuntu Linux (WSL2)
 - License: MIT
 
